@@ -1,0 +1,111 @@
+get:
+  tags:
+    - Labels
+  operationId: listLabelSubmissions
+  summary: List label submissions
+  description: |
+    Retrieves a collection of async label submissions, made through `POST /labels/bulk`, `POST /labels/upload` or the
+    Dashboard. Submissions made through `POST /labels` are processed synchronously and aren't listed. Submission
+    details are retained for 30 days.
+
+    The list omits `errors`, and omits the totals for submissions that are still `queued` or `running`. Get a single
+    submission by `source_id` for its in-progress totals and errors.
+  parameters:
+    - name: status
+      in: query
+      required: false
+      style: form
+      schema:
+        type: array
+        items:
+          $ref: ../components/schemas/LabelSubmissionStatus.yaml
+      description: |
+        Only include submissions with one of these statuses. Omit to include every status.
+
+        Multiple statuses can be provided using the repeated keys syntax.
+        For example, `status=queued&status=running` will match submissions that are `queued` or `running`,
+        and `status=completed&status=failed` the ones that have finished.
+        Other notations like comma-separated or bracket notation are not supported.
+    - name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 100
+        examples:
+          - 10
+      description: The maximum number of results returned. Defaults to 10, and must be no more than 100.
+    - name: pagination_key
+      in: query
+      required: false
+      schema:
+        type: string
+        examples:
+          - MTc4NjM3MDQxNjY2NzoxNzg2MzcwNDE2NjY3LjRnc0xLNQ
+      description: |
+        The opaque pagination key from a previous response, to get the next page of results.
+  responses:
+    '200':
+      description: OK.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/LabelSubmissionSearch.yaml
+          examples:
+            label-submissions:
+              summary: A page of submissions, one finished and one still running, with a key for the next page.
+              externalValue: examples/labels/label_submissions_200.json
+    '400':
+      description: Bad request. A query parameter is not valid.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            400-status-invalid:
+              summary: Error response when a `status` value is not a submission status.
+              externalValue: examples/errors/400_label_submission_status_invalid.json
+            400-limit-invalid:
+              summary: Error response when `limit` is not a number between 1 and 100.
+              externalValue: examples/errors/400_limit_invalid.json
+            400-pagination-key-invalid:
+              summary: Error response when `pagination_key` is not one returned by a previous response.
+              externalValue: examples/errors/400_pagination_key_invalid.json
+    '403':
+      description: Forbidden. Access to this API is denied.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            403-secret-api-key-required:
+              summary: Error response when the secret API key was not provided.
+              externalValue: examples/errors/403_secret_api_key_required.json
+            403-secret-api-key-not-found:
+              summary: Error response when the provided secret API key does not exist.
+              externalValue: examples/errors/403_secret_api_key_not_found.json
+            403-feature-not-enabled:
+              summary: Error response when Fraud Labels submission is not enabled for the workspace.
+              externalValue: examples/errors/403_feature_not_enabled.json
+    '429':
+      description: Too Many Requests. The request is throttled.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            429-too-many-requests-error:
+              summary: Too many requests error
+              externalValue: examples/errors/429_too_many_requests.json
+    '500':
+      description: Internal server error.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            500-error:
+              summary: Request failed
+              externalValue: examples/errors/500_internal_server_error.json

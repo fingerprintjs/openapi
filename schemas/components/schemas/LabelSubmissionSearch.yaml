@@ -1,0 +1,15 @@
+type: object
+description: A page of label submissions.
+additionalProperties: false
+required:
+  - submissions
+properties:
+  submissions:
+    type: array
+    items:
+      $ref: LabelSubmission.yaml
+  pagination_key:
+    type: string
+    description: An opaque pagination key. Pass it as the `pagination_key` query parameter to get the next page. Absent when there is no next page.
+    examples:
+      - MTc4NjM3MDQxNjY2NzoxNzg2MzcwNDE2NjY3LjRnc0xLNQ

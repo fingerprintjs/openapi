@@ -1,0 +1,58 @@
+type: object
+description: A destination to upload a CSV file of Fraud Labels to.
+additionalProperties: false
+required:
+  - source_id
+  - source_type
+  - upload_url
+  - upload_headers
+properties:
+  source_id:
+    type: string
+    description: The ID of this submission.
+    examples:
+      - 1788461189161.aUfIb0
+  source_type:
+    type: string
+    description: How the labels were submitted. Always `api_csv` for `POST /labels/upload`; the same file uploaded in the Dashboard is `dashboard_csv`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
+    examples:
+      - api_csv
+  upload_url:
+    type: string
+    format: uri
+    description: The URL you will `PUT` your file to.
+    examples:
+      - https://fraud-labels-ingest.s3.amazonaws.com/uploads/sub_1234/1788461189161.aUfIb0?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=1800
+  upload_headers:
+    type: object
+    description: |
+      Object of headers you must include when making your `PUT` request.
+
+      Each key is a header name, and each value is the list of values to send
+      for that header.
+
+      These include `If-None-Match: *`, which makes the upload write-once:
+      each `upload_url` accepts exactly one file. A second `PUT` to the same
+      URL is rejected with `412 Precondition Failed`, because the submission
+      is already bound to the file it received. Upload a different file by
+      requesting a new `upload_url`.
+
+      This matters for retries. If a `PUT` fails in a way that leaves you
+      unsure whether it arrived — a dropped connection, a timeout — retrying
+      it may come back `412`, which means the original `PUT` succeeded and the
+      file is being processed. Treat that as success rather than as an upload
+      failure. A `409` means a concurrent `PUT` to the same URL is in flight.
+    additionalProperties:
+      type: array
+      items:
+        type: string
+        examples:
+          - text/csv
+    required: []
+    examples:
+      - Content-Type:
+          - text/csv
+        Host:
+          - fraud-labels-ingest.s3.amazonaws.com
+        If-None-Match:
+          - '*'

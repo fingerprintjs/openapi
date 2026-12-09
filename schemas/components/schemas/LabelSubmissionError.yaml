@@ -7,9 +7,11 @@ required:
 properties:
   code:
     type: string
+    description: A stable, machine-readable code for the problem, such as `invalid_event_id` or `invalid_header`. The operation that returns the error lists the codes it can report. Branch on this rather than on `message`.
     examples:
       - invalid_event_id
   message:
     type: string
+    description: A human-readable explanation of the problem, for logs and display. Its wording can change, so don't parse it.
     examples:
       - event id is invalid

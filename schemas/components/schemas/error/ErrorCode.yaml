@@ -18,6 +18,7 @@ enum:
   - payload_too_large
   - service_unavailable
   - ruleset_not_found
+  - label_submission_not_found
 description: |
   Error code:
   * `request_cannot_be_parsed` - The query parameters or JSON payload contains some errors
@@ -43,3 +44,5 @@ description: |
   * `payload_too_large` - The request payload is too large and cannot be processed.
   * `service_unavailable` - The service was unable to process the request.
   * `ruleset_not_found` - The specified ruleset was not found. It never existed or it has been deleted.
+  * `label_submission_not_found` - The specified label submission was not found. It never existed, or it is
+    older than the 30 days submissions are retained for.

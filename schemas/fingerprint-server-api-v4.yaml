@@ -47,6 +47,14 @@ paths:
     $ref: paths/visitors.yaml
   /labels:
     $ref: paths/labels.yaml
+  /labels/upload:
+    $ref: paths/labels-upload.yaml
+  /labels/bulk:
+    $ref: paths/labels-bulk.yaml
+  /label-submissions:
+    $ref: paths/label-submissions.yaml
+  /label-submissions/{source_id}:
+    $ref: paths/label-submission.yaml
 webhooks:
   event:
     post:

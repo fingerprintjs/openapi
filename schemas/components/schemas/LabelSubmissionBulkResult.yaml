@@ -1,0 +1,28 @@
+type: object
+description: The result of a bulk label submission.
+additionalProperties: false
+required:
+  - source_id
+  - source_type
+  - status
+properties:
+  source_id:
+    type: string
+    description: The ID of this submission.
+    examples:
+      - 1786370416667.4gsLK5
+  source_type:
+    type: string
+    description: How the labels were submitted. Always `server_api` for `POST /labels/bulk`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
+    examples:
+      - server_api
+  status:
+    $ref: LabelSubmissionBulkOutcome.yaml
+  errors:
+    type: object
+    description: Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`.
+    required: []
+    additionalProperties:
+      type: array
+      items:
+        $ref: LabelSubmissionError.yaml

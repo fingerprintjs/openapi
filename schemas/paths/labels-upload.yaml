@@ -1,0 +1,103 @@
+post:
+  tags:
+    - Labels
+  operationId: startFraudLabelsUpload
+  summary: Start a Fraud Labels upload
+  description: |
+    Starts an asynchronous upload of Fraud Labels from a CSV file. The response contains an S3 presigned URL and the
+    HTTP headers to send with it. Upload the file with a `PUT` request to `upload_url`, including every header in
+    `upload_headers`. The URL is valid for 30 minutes and accepts exactly one file.
+
+    After the upload, the file is processed asynchronously. Track its progress and results with
+    `GET /label-submissions/{source_id}`, using the `source_id` from this response.
+
+    The CSV file must be:
+    - UTF-8 encoded and comma-separated, up to 100 MB. A larger file is deleted without being parsed, and the
+      submission fails with `file_too_large`.
+    - At most 2,000,000 data rows, not counting the header. Rows beyond the limit are discarded and reported with
+      `too_many_rows`.
+    - A header row whose first column is exactly `event_id`, followed by one or more label columns. Each label column
+      header is a label slug, for example `payment_fraud`. One of the label columns must be `non_fraud`, the confirmed
+      non-fraud label; a file without it fails with `invalid_header`. A label column can appear only once.
+    - One row per event. Each label cell must be `1`, `true` or `yes` to apply the label, or `0`, `false` or `no` to
+      remove it, in any case. Empty cells are not allowed, and every row must set `non_fraud`.
+
+    Events can be up to 180 days old. Rows with problems are skipped and counted in `total_unprocessable`; the rest of
+    the file is still processed.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/LabelSubmissionUploadRequest.yaml
+        examples:
+          valid:
+            summary: Example request
+            externalValue: examples/labels/upload.json
+  responses:
+    '200':
+      description: OK.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/LabelSubmissionUploadDestination.yaml
+          examples:
+            200-ok:
+              summary: Example response
+              externalValue: examples/labels/upload_200.json
+    '400':
+      description: Bad request. The request payload is not valid.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            400-bad-request:
+              summary: Error response when the request body is invalid.
+              externalValue: examples/errors/400_request_body_invalid.json
+    '403':
+      description: Forbidden. Access to this API is denied.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            403-secret-api-key-required:
+              summary: Error response when the secret API key was not provided.
+              externalValue: examples/errors/403_secret_api_key_required.json
+            403-secret-api-key-not-found:
+              summary: Error response when the provided secret API key does not exist.
+              externalValue: examples/errors/403_secret_api_key_not_found.json
+            403-feature-not-enabled:
+              summary: Error response when Fraud Labels submission is not enabled for the workspace.
+              externalValue: examples/errors/403_feature_not_enabled.json
+    '413':
+      description: Bad request. The request payload is too large.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            '413':
+              summary: Payload too large error
+              externalValue: examples/errors/413_payload_too_large.json
+    '429':
+      description: Too Many Requests. The request is throttled.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            429-too-many-requests-error:
+              summary: Too many requests error
+              externalValue: examples/errors/429_too_many_requests.json
+    '500':
+      description: Internal server error.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/error/ErrorResponse.yaml
+          examples:
+            500-error:
+              summary: Request failed
+              externalValue: examples/errors/500_internal_server_error.json

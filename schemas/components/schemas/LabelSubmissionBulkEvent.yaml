@@ -1,0 +1,18 @@
+type: object
+description: The labels to apply (or unset) for a single event.
+additionalProperties: false
+required:
+  - event_id
+  - labels
+properties:
+  event_id:
+    type: string
+    description: The event ID being labelled. Must be no more than 6 months old, and must appear only once in the submission.
+    examples:
+      - 1735401600000.AbCdEf
+  labels:
+    type: array
+    description: The list of labels to submit. A label may appear only once per event.
+    minItems: 1
+    items:
+      $ref: LabelSubmissionLabel.yaml
