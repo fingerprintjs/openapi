@@ -1,0 +1,13 @@
+type: object
+description: Submits a batch of label updates for processing.
+additionalProperties: false
+required:
+  - events
+properties:
+  events:
+    type: array
+    description: The list of events to label, a maximum of 1,000.
+    minItems: 1
+    maxItems: 1000
+    items:
+      $ref: LabelSubmissionBulkEvent.yaml

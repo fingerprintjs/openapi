@@ -14,7 +14,7 @@ properties:
       - 1786370416667.4gsLK5
   source_type:
     type: string
-    description: The type of this submission.
+    description: How the labels were submitted. Always `server_api` for `POST /labels`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
     examples:
       - server_api
   event_id:
