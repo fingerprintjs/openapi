@@ -325,6 +325,10 @@ properties:
       - android
       - ios
       - browser
+  vpn_origin_country_confidence:
+    $ref: smartsignals/VpnOriginCountryConfidence.yaml
+    x-platforms:
+      - browser
   vpn_methods:
     $ref: smartsignals/VpnMethods.yaml
     x-platforms:
