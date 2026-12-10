@@ -20,6 +20,14 @@ related-visitors:
   methods:
     - get
 labels:
-  path: /labels
-  methods:
-    - post
+  paths:
+    /labels:
+      - post
+    /labels/bulk:
+      - post
+    /labels/upload:
+      - post
+    /label-submissions:
+      - get
+    /label-submissions/{source_id}:
+      - get
