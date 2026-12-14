@@ -5,6 +5,8 @@ required:
 properties:
   ruleset_id:
     $ref: RulesetId.yaml
+  ruleset_updated_at:
+    $ref: RulesetUpdatedAt.yaml
   rule_id:
     $ref: RuleId.yaml
   rule_expression:
