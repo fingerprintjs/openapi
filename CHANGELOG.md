@@ -1,5 +1,13 @@
 # openapi
 
+## 3.13.0
+
+### Minor Changes
+
+- **events**: Add `ruleset_updated_at` to `EventRuleAction` ([cb54915](https://github.com/fingerprintjs/openapi/commit/cb5491545df9c2df9e24a280eed11641fc6cca68))
+- **labels**: Add `expired` to `LabelSubmissionStatus` ([cb54915](https://github.com/fingerprintjs/openapi/commit/cb5491545df9c2df9e24a280eed11641fc6cca68))
+- Add `vpn_origin_country_confidence` to `EventDevice` (browser events only) ([cb54915](https://github.com/fingerprintjs/openapi/commit/cb5491545df9c2df9e24a280eed11641fc6cca68))
+
 ## 3.12.0
 
 ### Minor Changes
