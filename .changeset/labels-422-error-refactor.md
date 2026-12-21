@@ -1,5 +1,5 @@
 ---
-'openapi': major
+'openapi': minor
 ---
 
-**labels**: Remove `rejected` from `LabelSubmissionBulkOutcome` and `LabelSubmissionEventOutcome` enums and replace the 422 response schema for `POST /labels` and `POST /labels/bulk` with the new `LabelSubmissionRejectedError` shape
+**labels**: Return `LabelSubmissionRejectedError` (error code `label_submission_rejected`) for `422` responses from `POST /labels` and `POST /labels/bulk`, replacing the `rejected` status
