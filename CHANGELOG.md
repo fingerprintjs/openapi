@@ -1,5 +1,11 @@
 # openapi
 
+## 3.14.0
+
+### Minor Changes
+
+- **labels**: Return `LabelSubmissionRejectedError` (error code `label_submission_rejected`) for `422` responses from `POST /labels` and `POST /labels/bulk`, replacing the `rejected` status ([b200db9](https://github.com/fingerprintjs/openapi/commit/b200db99fc60967f7941852fecbdf52e32f99e7b))
+
 ## 3.13.0
 
 ### Minor Changes
