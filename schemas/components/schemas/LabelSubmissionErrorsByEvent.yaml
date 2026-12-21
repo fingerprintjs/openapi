@@ -1,0 +1,7 @@
+type: object
+description: Map of event IDs to the reasons the labels submitted for that event were rejected.
+required: []
+additionalProperties:
+  type: array
+  items:
+    $ref: LabelSubmissionError.yaml

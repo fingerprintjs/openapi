@@ -1,0 +1,17 @@
+type: object
+description: An `ErrorResponse` for a label submission that was rejected outright, returned with a `422` by `POST /labels` and `POST /labels/bulk`. Nothing in the submission was stored or queued. `error` can be handled like any other `ErrorResponse`; `label_submission_errors` adds the reasons for each event at fault, so they can all be fixed at once.
+additionalProperties: false
+required:
+  - error
+  - source_id
+  - label_submission_errors
+properties:
+  error:
+    $ref: error/Error.yaml
+  source_id:
+    type: string
+    description: The ID of this submission. Include it when contacting support for help. The submission was not accepted, so `GET /label-submissions/{source_id}` will return a 404.
+    examples:
+      - 1786370416667.4gsLK5
+  label_submission_errors:
+    $ref: LabelSubmissionErrorsByEvent.yaml

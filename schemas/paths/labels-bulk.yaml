@@ -7,7 +7,7 @@ post:
     Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a
     time. The submission is processed asynchronously — a `202` response indicates the submitted data passed
     structural and semantic validation (fields are typed correctly, required fields are present, events are not too
-    old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.
+    old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.
 
     Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the
     `source_id` from the `202` response.
@@ -76,13 +76,13 @@ post:
               externalValue: examples/errors/413_payload_too_large.json
     '422':
       description: |
-        Unprocessable. The payload is well-formed, but some of its events can't be labelled (e.g. an `event_id`
-        that's too old, or one that appears more than once). Nothing in the submission was queued: `status` is
-        `rejected`, and `errors` describes every event at fault, so they can all be fixed at once.
+        Unprocessable. The payload is well-formed, but some of its events can't be labeled (e.g. an `event_id`
+        that's too old, or one that appears more than once). Nothing in the submission was queued. The body describes
+        the specific error for each label update.
       content:
         application/json:
           schema:
-            $ref: ../components/schemas/LabelSubmissionBulkResult.yaml
+            $ref: ../components/schemas/LabelSubmissionRejectedError.yaml
           examples:
             422-rejected:
               summary: Response when the submission failed validation.
