@@ -19,10 +19,5 @@ properties:
   status:
     $ref: LabelSubmissionBulkOutcome.yaml
   errors:
-    type: object
-    description: Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`.
-    required: []
-    additionalProperties:
-      type: array
-      items:
-        $ref: LabelSubmissionError.yaml
+    $ref: LabelSubmissionErrorsByEvent.yaml
+    description: Map of event IDs to the reasons they were rejected.

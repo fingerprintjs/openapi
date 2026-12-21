@@ -6,7 +6,7 @@ post:
   description: |
     Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200`
     response means the labels were stored (`status: applied`), or that the event already had them (`status:
-    unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+    unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why.
   requestBody:
     required: true
     content:
@@ -67,13 +67,13 @@ post:
               externalValue: examples/errors/413_payload_too_large.json
     '422':
       description: |
-        Unprocessable. The payload is well-formed, but the event can't be labelled (e.g. its `event_id` is too old or
+        Unprocessable. The payload is well-formed, but the event can't be labeled (e.g. its `event_id` is too old or
         doesn't exist, a label appears more than once, or the requested labels conflict with the event's current
-        ones). Nothing was stored: `status` is `rejected`, and `errors` describes why.
+        ones). Nothing was stored. The body lists the reasons the event couldn't be labeled.
       content:
         application/json:
           schema:
-            $ref: ../components/schemas/LabelSubmissionEventResult.yaml
+            $ref: ../components/schemas/LabelSubmissionRejectedError.yaml
           examples:
             422-rejected:
               summary: Response when the labels were rejected.
