@@ -3,6 +3,7 @@ enum:
   - queued
 description: |
   The status of the submission:
-  * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing.
+  * `queued` - Passed structural validation and has been queued for asynchronous processing. Events that failed
+    semantic validation were left out and are listed in `errors`.
 examples:
   - queued

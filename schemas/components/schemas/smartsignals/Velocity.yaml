@@ -11,10 +11,11 @@ description: |
   - Number of distinct IP addresses associated with the provided linked ID.
   - Number of distinct visitor IDs associated with the provided linked ID.
 
-  The `24_hours` interval of `distinct_ip`, `distinct_linked_id`, `distinct_country`,
-  `distinct_ip_by_linked_id` and `distinct_visitor_id_by_linked_id` will be omitted 
-  if the number of `events` for the visitor ID in the last 24
-  hours (`events.['24_hours']`) is higher than 20.000.
+  The distinct counts (`distinct_ip`, `distinct_linked_id`, `distinct_country`,
+  `distinct_ip_by_linked_id` and `distinct_visitor_id_by_linked_id`) are limited to
+  10,000 distinct values in 24 hours. When a count reaches the limit, `24_hours` returns
+  `10000`, and `5_minutes` and `1_hour` return `0`. A `0` at the limit does not mean
+  there was no activity. The limit does not apply to `events` and `ip_events`.
 
   All will not necessarily be returned in a response, some may be omitted if the 
   associated event does not have the required data, such as a linked_id.

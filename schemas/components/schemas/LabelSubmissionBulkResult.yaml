@@ -20,4 +20,4 @@ properties:
     $ref: LabelSubmissionBulkOutcome.yaml
   errors:
     $ref: LabelSubmissionErrorsByEvent.yaml
-    description: Map of event IDs to the reasons they were rejected.
+    description: Map of event IDs to the reasons they were rejected. These events were left out of the submission and not queued, while the rest of it was; fix them and submit them again. Omitted when every event was queued.

@@ -1,5 +1,5 @@
 type: object
-description: An `ErrorResponse` for a label submission that was rejected outright, returned with a `422` by `POST /labels` and `POST /labels/bulk`. Nothing in the submission was stored or queued. `error` can be handled like any other `ErrorResponse`; `label_submission_errors` adds the reasons for each event at fault, so they can all be fixed at once.
+description: An `ErrorResponse` for a label submission that was rejected outright, returned with a `422` by `POST /labels`, and by `POST /labels/bulk` when none of its events can be labeled. Nothing in the submission was stored or queued. `error` can be handled like any other `ErrorResponse`; `label_submission_errors` adds the reasons for each event at fault, so they can all be fixed at once.
 additionalProperties: false
 required:
   - error
