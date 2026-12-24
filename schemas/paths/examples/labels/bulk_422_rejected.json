@@ -1,7 +1,7 @@
 {
   "error": {
     "code": "label_submission_rejected",
-    "message": "the batch contains events that can't be labeled, nothing was queued"
+    "message": "none of the batch's events can be labeled, nothing was queued"
   },
   "source_id": "1786370416667.4gsLK5",
   "label_submission_errors": {

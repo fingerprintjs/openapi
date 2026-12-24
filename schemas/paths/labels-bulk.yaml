@@ -6,11 +6,17 @@ post:
   description: |
     Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a
     time. The submission is processed asynchronously — a `202` response indicates the submitted data passed
-    structural and semantic validation (fields are typed correctly, required fields are present, events are not too
-    old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.
+    structural validation (fields are typed correctly, required fields are present) and that the events which passed
+    semantic validation (events are not too old, appear only once, set each label once) were queued.
+
+    Events that fail semantic validation don't stop the rest from being queued: they are left out of the submission
+    and listed in the `202` response's `errors`, keyed by event ID, so they can be fixed and submitted again. A 422 
+    is returned when no events were queued for labeling. The returned label_submission_errors property says why each 
+    event could not be labeled.
 
     Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the
-    `source_id` from the `202` response.
+    `source_id` from the `202` response. Events listed in the `202` response's `errors` were never queued, so they
+    don't appear there.
 
     The six-month limit is longer than the 30 days that `POST /labels` accepts, because bulk submissions look events
     up asynchronously in long-term storage instead of recent event storage. To label events older than 30 days, use
@@ -27,7 +33,9 @@ post:
             externalValue: examples/labels/bulk.json
   responses:
     '202':
-      description: Accepted. The submission passed validation and has been queued.
+      description: |
+        Accepted. The submission has been queued. If some of its events can't be labeled, the rest are still queued
+        and `errors` lists the ones that weren't, with the reasons for each.
       content:
         application/json:
           schema:
@@ -36,6 +44,9 @@ post:
             202-queued:
               summary: Example response
               externalValue: examples/labels/bulk_202.json
+            202-partially-queued:
+              summary: Response when some events can't be labeled and the rest were queued.
+              externalValue: examples/labels/bulk_202_partial.json
     '400':
       description: |
         Bad request. The request payload is not valid: a required field is missing or mistyped, or there are more
@@ -76,9 +87,9 @@ post:
               externalValue: examples/errors/413_payload_too_large.json
     '422':
       description: |
-        Unprocessable. The payload is well-formed, but some of its events can't be labeled (e.g. an `event_id`
-        that's too old, or one that appears more than once). Nothing in the submission was queued. The body describes
-        the specific error for each label update.
+        Unprocessable. The payload is well-formed, but none of its events can be labeled (e.g. an `event_id` that's
+        too old, or one that appears more than once). Nothing in the submission was queued. The body describes the
+        specific error for each label update.
       content:
         application/json:
           schema:
